@@ -1,0 +1,18 @@
+{
+  "name": "shiftcheck-knolo",
+  "version": "1.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test quote.test.mjs && node verify.mjs",
+    "quote": "node quote.mjs",
+    "rebuild": "node verify.mjs --rebuild"
+  },
+  "dependencies": {
+    "@knolo/box": "0.1.2",
+    "@knolo/cli": "6.2.11",
+    "@knolo/mcp": "0.2.4"
+  }
+}

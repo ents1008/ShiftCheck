@@ -1,0 +1,18 @@
+{
+  "depot": "Bay-7", "sku": "Spool-6", "piecesPerCarton": 6, "watermark": 10,
+  "request": { "order": "LARK", "pieces": 14, "partial": true },
+  "events": [
+    { "seq": 1, "id": "a", "op": "ADVISE", "ref": "VAN", "qty": 5, "unit": "CT" },
+    { "seq": 3, "id": "c", "op": "RESERVE", "ref": "TERN", "qty": 7, "unit": "EA" },
+    { "seq": 2, "id": "b", "op": "DOCK", "ref": "VAN", "qty": 3, "unit": "CT" },
+    { "seq": 2, "id": "b", "op": "DOCK", "ref": "VAN", "qty": 3, "unit": "CT" },
+    { "seq": 4, "id": "d", "op": "RESERVE", "ref": "LARK", "qty": 4, "unit": "EA" },
+    { "seq": 5, "id": "e", "op": "RETURN", "qty": 1, "unit": "CT" },
+    { "seq": 6, "id": "f", "op": "PASS", "qty": 3, "unit": "EA" },
+    { "seq": 7, "id": "g", "op": "HOLD", "qty": 2, "unit": "EA" },
+    { "seq": 8, "id": "h", "op": "CANCEL", "ref": "TERN", "qty": 1, "unit": "EA" },
+    { "seq": 9, "id": "i", "op": "SHIP", "ref": "TERN", "qty": 2, "unit": "EA" },
+    { "seq": 10, "id": "j", "op": "COUNT", "qty": 22, "unit": "EA" },
+    { "seq": 11, "id": "k", "op": "DOCK", "ref": "VAN", "qty": 2, "unit": "CT" }
+  ]
+}

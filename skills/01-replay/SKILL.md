@@ -1,0 +1,4 @@
+# SC01 • Sequence replay at a closed watermark
+Before quoting stock, select one depot and one SKU. Use a positive integer cutoff W issued by the source. Every event gets a permanent ID and a gapless sequence starting at 1. Ignore events above W. Sort the remainder by sequence, never by scanner arrival time. Collapse byte-equivalent field values for a repeated ID, irrespective of JSON key order. The same ID at a new position or with edited content, two IDs in one position, or any hole through W makes this snapshot unusable. Return STOP, name the conflict or first missing position, and request a corrected export. Do not silently fill the hole with zero. This rule applies only to the selected stream.
+
+Example: records 2, 1, 2 through W=2 describe two moves if both copies of 2 agree. The same feed through W=3 is incomplete. Replaying an older cutoff never borrows a later receipt.

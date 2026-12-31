@@ -1,0 +1,127 @@
+{
+  "depot": "Bay-7",
+  "sku": "Spool-6",
+  "watermark": 10,
+  "order": "LARK",
+  "unit": "EA",
+  "duplicates": 1,
+  "physical": 22,
+  "cleared": 17,
+  "quarantine": 5,
+  "inbound": 12,
+  "reserved": 8,
+  "free": 9,
+  "held": 4,
+  "eligible": 13,
+  "decision": "SPLIT",
+  "send": 13,
+  "shortfall": 1,
+  "backlog": 1,
+  "trace": [
+    {
+      "seq": 1,
+      "id": "a",
+      "op": "ADVISE",
+      "pieces": 30,
+      "cleared": 0,
+      "quarantine": 0,
+      "reserved": 0,
+      "inbound": 30
+    },
+    {
+      "seq": 2,
+      "id": "b",
+      "op": "DOCK",
+      "pieces": 18,
+      "cleared": 18,
+      "quarantine": 0,
+      "reserved": 0,
+      "inbound": 12
+    },
+    {
+      "seq": 3,
+      "id": "c",
+      "op": "RESERVE",
+      "pieces": 7,
+      "cleared": 18,
+      "quarantine": 0,
+      "reserved": 7,
+      "inbound": 12
+    },
+    {
+      "seq": 4,
+      "id": "d",
+      "op": "RESERVE",
+      "pieces": 4,
+      "cleared": 18,
+      "quarantine": 0,
+      "reserved": 11,
+      "inbound": 12
+    },
+    {
+      "seq": 5,
+      "id": "e",
+      "op": "RETURN",
+      "pieces": 6,
+      "cleared": 18,
+      "quarantine": 6,
+      "reserved": 11,
+      "inbound": 12
+    },
+    {
+      "seq": 6,
+      "id": "f",
+      "op": "PASS",
+      "pieces": 3,
+      "cleared": 21,
+      "quarantine": 3,
+      "reserved": 11,
+      "inbound": 12
+    },
+    {
+      "seq": 7,
+      "id": "g",
+      "op": "HOLD",
+      "pieces": 2,
+      "cleared": 19,
+      "quarantine": 5,
+      "reserved": 11,
+      "inbound": 12
+    },
+    {
+      "seq": 8,
+      "id": "h",
+      "op": "CANCEL",
+      "pieces": 1,
+      "cleared": 19,
+      "quarantine": 5,
+      "reserved": 10,
+      "inbound": 12
+    },
+    {
+      "seq": 9,
+      "id": "i",
+      "op": "SHIP",
+      "pieces": 2,
+      "cleared": 17,
+      "quarantine": 5,
+      "reserved": 8,
+      "inbound": 12
+    },
+    {
+      "seq": 10,
+      "id": "j",
+      "op": "COUNT",
+      "pieces": 22,
+      "cleared": 17,
+      "quarantine": 5,
+      "reserved": 8,
+      "inbound": 12
+    }
+  ],
+  "rule": "SC06",
+  "query": "split shipment shortfall",
+  "objectId": "sha256-372599c122c44f4a0bbf4342ba3a9d685ffda4fd2f0e82f0b0a53f9ea73fcb32",
+  "receiptId": "qr_7ebecc181fa74fb3b88e16b0",
+  "bundleSha256": "sha256-865386767f1fcf720fd1a33c8040a57d957473e11ec0297fe996539670613eea"
+}
