@@ -1,38 +1,57 @@
-# ShiftCheck • Can we ship 14 spools?
+# ShiftCheck • Three plausible promises. Nine pieces promised twice.
 
-A warehouse handoff demo for the [Knolo challenge, Lane 3](https://github.com/HiveForensics-AI/knolo-core/issues/294). Seven original, synthetic rules in a pinned V5 image let a second agent find the dispatch policy over local MCP. A separate deterministic calculator turns an out-of-order journal into an auditable answer. No model, account, GPU or remote data is needed.
+A [Knolo Lane 3](https://github.com/HiveForensics-AI/knolo-core/issues/294) example for two agents sharing one inventory snapshot. A sales assistant quotes each customer separately. A dispatch assistant must turn those quotes into **one feasible pick list**. All data and service terms are synthetic.
 
-**Bay-7, Spool-6, through event 10.** The scanner shows 22 pieces on site. Five are awaiting inspection. Of the 17 cleared, four belong to another order, four are held for LARK and nine are free. LARK can take **13 of 14**. Send 13, leave one open. Twelve more are inbound. The duplicated unload counts once. The second unload at position 11 is too late for this quote.
+| Order | Requested | Protected for this order | Quoted alone | Ship together | Source |
+|---|---:|---:|---:|---:|---|
+| LARK | 14 | 4 | 13 | **4** | 4 protected |
+| TERN | 10 | 4 | 10 | **10** | 4 protected + 6 free |
+| OWL | 3 | 0 | 3 | **3** | 3 free |
+| Total | 27 | 8 | **26** | **17** | 8 protected + 9 free |
 
-Change `partial` to false in a copy of [case.json](case.json) and the answer becomes WAIT with a backlog of 14, still short by only one. Move the watermark to 11 and all 14 can go. Change the count at 10 to 23 and the calculator stops with the discrepancy.
+The scanner counted 22 spools. Five await inspection. Twelve more are still on the truck. The three independent estimates all draw from the same nine unreserved pieces. Giving LARK all 13 first would leave both smaller orders incomplete. The policy maximizes complete orders, then total pieces. The joint plan completes two, uses all 17 cleared pieces and leaves a backlog of ten for LARK.
 
-## Try it
-
-Run from this directory in Node 22+. The first two commands need no installed packages.
+## Reproduce in Node 22+
 
 ```sh
-node quote.mjs case.json
-node --test quote.test.mjs
 npm ci --ignore-scripts --no-audit --no-fund
+npm run demo
+npm run check
 npm test
+npm run contrast
 ```
 
-Only dependency installation needs registry access on a cold cache. The lockfile selects Box 0.1.2, MCP 0.2.4, CLI 6.2.11 and Core 6.2.8. The demo launches local binaries with private temporary home directories, an allowlist of seven source files and an empty managed-skills directory. No user configuration is mounted. The receiver reads a copy over stdio. No port is opened.
+Only dependency installation needs registry access on a cold cache. The rest runs locally with no model, GPU, daemon, API key or port. The lockfile selects Knolo Box 0.1.2, MCP 0.2.4, CLI 6.2.11 and Core 6.2.8.
 
-## Verify the included evidence directly
+**Try the counterfactual.** `npm run contrast` replaces only [the parcel rule](skills/08-parcel/SKILL.md) with a [single-delivery trial](contrast/parcel.md) in a temporary publisher. It creates a new V5 image, mounts it over MCP, exports, verifies and cites 11 new receipts, then uses the same receiver code, journal and order list. The answer changes from **4 / 10 / 3** to **0 / 10 / 3**. Four pieces stay protected for LARK. The original receiver rejects this otherwise valid handoff under its old pin. The checked-in proof stays unchanged.
+
+## What the receiver checks
+
+1. Pin a local copy of [the image](proof/skills.v5) and its [expected roots](proof/pin.json) independently of the sender. Rebuild from the eleven allowlisted cards with `npm test`. This checks the export report, re-reads all eleven texts through the official stdio MCP server and checks an unrelated query has no hits.
+2. Replay the [portable queries](proof/receipts) against those bytes. Require the correct query, reader principal, authorization, single exact result, path and full byte range. A valid receipt for the wrong route is refused. [Full CLI verify and cite outputs](proof/reports.json) are included.
+3. Read SC08–SC11 directly from the verified image. The receiver accepts a small closed data format for piece or carton increments, permission to split, and the order of allocation priorities. It never executes text from a card. SC01–SC07 document the fixed ledger semantics implemented in [quote.mjs](quote.mjs).
+4. Recalculate from the receiver's journal and orders. Check the whole [handoff](proof/handoff.json), including every allocation, input hash, receipt reference and pin. A valid retrieval alone cannot prove arithmetic, identity, real inventory or permission to dispatch. The input digest uses Node JSON serialization of the two parsed objects. Keep key and array order when exchanging fixtures.
 
 ```sh
-node node_modules/@knolo/cli/bin/knolo.mjs receipt verify proof/receipt.json --pack proof/skills.v5
-node node_modules/@knolo/cli/bin/knolo.mjs receipt cite proof/receipt.json --pack proof/skills.v5
+node dispatch.mjs issue case.json wave.json > proposed.json
+node dispatch.mjs check case.json wave.json proposed.json
+node node_modules/@knolo/cli/bin/knolo.mjs receipt verify proof/receipts/SC08.json --pack proof/skills.v5
+node node_modules/@knolo/cli/bin/knolo.mjs receipt cite proof/receipts/SC08.json --pack proof/skills.v5
 ```
 
-- SHA-256 `bceb6236e4953994da267f3a9a10ee1fde44bdd4f9aadad621d60b1664b5ef39`
-- stateRoot `sha256-5ad3cb645637da3ceb90b1d4067c99419e3b3a0a7c6b57299485af6c3ee723c5`
-- Saved [verify output](proof/verify.json), [cite output](proof/cite.json), [decision trace](proof/decision.json) and [policy](proof/policy.json).
+Change one quantity in the proposal and check it again. A mismatch prints STOP on stderr, exits 2 and outputs no pick list. The receiver trusts its own local distribution. These are replay checks, with no sender authentication, locking, persistence or physical writes. Two concurrent waves still require an external reservation system.
 
-The saved query `split shipment shortfall` resolves to [SC06](skills/06-quote/SKILL.md). The trace links the object, receipt and bundle digest. A receipt verifies the search result and its authorization against the pinned bytes. It cannot establish that the journal is authentic or the policy is correct. The arithmetic is independently executable. No actual inventory is changed.
+- SHA-256 `c4b34809c94b61acfc023450425bccdc97ea0f9b6aa9d6cdfbd457cc7e10f7ee`
+- stateRoot `sha256-b1bfa33fae1bb597c2b5de8f72ec77bf3cfe90e1ae12ff712d8c798f95997c6c`
+- The [SC06 receipt](proof/receipt.json), [verify](proof/verify.json), [cite](proof/cite.json) and [solo trace](proof/decision.json) remain available for a single-order walkthrough. `npm run rebuild` deliberately replaces the local proof. Use it only to publish a changed pack and refresh the pins.
 
-`npm test` rebuilds into scratch space, compares the pin, reads all seven rule texts back through MCP, checks a no-hit query, exports a fresh receipt, verifies and cites both bundles, and requires a mismatched pin to be rejected. The packaged receipt remains unchanged. A fresh query gets its own timestamp and receipt. Use `npm run rebuild` only to deliberately replace the local proof after changing the sources, then update the pins here. The workflow follows Knolo's [pack guide](https://github.com/HiveForensics-AI/knolo-core/blob/main/docs/guides/pack-share-mount.md) and [receipt guide](https://github.com/HiveForensics-AI/knolo-core/blob/main/docs/guides/receipt-bundle.md).
+## Change the orders
+
+[case.json](case.json) supplies the first order and the shared event journal. [wave.json](wave.json) sets its service and the other buyers. Set `others` to `[]` and vary `firstService`. For the same 14-piece request, `parcel` offers 13, `sealed` offers two cartons of six, and `together` waits. A buyer can forbid partial delivery on any service. Set the watermark to 11 to admit the second unload. Change the count at 10 to 23 to see the receiver stop.
+
+Each owner can appear once. This demo bounds the exact search to 12 orders of up to 256 pieces each. At each order, [the planner](dispatch.mjs) keeps the best prefix for each quantity of free stock spent. Future owners cannot use earlier owners' claims, so equal spends have identical remaining choices. Ties prefer larger dispatches in request order. [The independent test](dispatch.test.mjs) compares 1,728 small three-order scenarios with exhaustive enumeration, including all route and split-flag combinations for eight demand profiles. This is a synthetic correctness test.
+
+Run `node quote.mjs` for the original single-buyer ledger trace. Its quantity is a ceiling before carrier terms and competition for stock. Only the wave workflow checks the eleven receipts and computes a joint plan.
 
 ## Reuse on another synthetic journal
 

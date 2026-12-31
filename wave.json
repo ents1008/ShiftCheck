@@ -1,0 +1,7 @@
+{
+  "firstService": "parcel",
+  "others": [
+    { "order": "TERN", "pieces": 10, "partial": true, "service": "together" },
+    { "order": "OWL", "pieces": 3, "partial": true, "service": "parcel" }
+  ]
+}

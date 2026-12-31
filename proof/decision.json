@@ -122,6 +122,6 @@
   "rule": "SC06",
   "query": "split shipment shortfall",
   "objectId": "sha256-372599c122c44f4a0bbf4342ba3a9d685ffda4fd2f0e82f0b0a53f9ea73fcb32",
-  "receiptId": "qr_7ebecc181fa74fb3b88e16b0",
-  "bundleSha256": "sha256-865386767f1fcf720fd1a33c8040a57d957473e11ec0297fe996539670613eea"
+  "receiptId": "qr_7e7cca0b001c47c899f7de40",
+  "bundleSha256": "sha256-377ee48d2bbb93b962ee9034ffb7b612a53e2af5f56ef376d984c6e7581ec713"
 }

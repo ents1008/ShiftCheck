@@ -1,18 +1,24 @@
 {
   "name": "shiftcheck-knolo",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "license": "Apache-2.0",
   "type": "module",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
-    "test": "node --test quote.test.mjs && node verify.mjs",
+    "test": "node --test quote.test.mjs dispatch.test.mjs && node verify.mjs",
     "quote": "node quote.mjs",
-    "rebuild": "node verify.mjs --rebuild"
+    "rebuild": "node verify.mjs --rebuild",
+    "demo": "node dispatch.mjs",
+    "contrast": "node verify.mjs --contrast",
+    "check": "node dispatch.mjs check"
   },
   "dependencies": {
     "@knolo/box": "0.1.2",
     "@knolo/cli": "6.2.11",
-    "@knolo/mcp": "0.2.4"
+    "@knolo/mcp": "0.2.4",
+    "@knolo/core": "6.2.8"
   }
 }
